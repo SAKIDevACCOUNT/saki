@@ -1,0 +1,7 @@
+/* ページで使う文字だけを切り出したフォント(社内ネットワークで Google Fonts が使えなくても同じ見た目にする)。原本は Google Fonts / SIL Open Font License */
+@font-face{font-family:"Jost";src:url(jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Shippori Mincho";src:url(mincho-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Shippori Mincho";src:url(mincho-600.woff2) format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:"Zen Kaku Gothic New";src:url(gothic-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Zen Kaku Gothic New";src:url(gothic-500.woff2) format("woff2");font-weight:500 600;font-display:swap}
+@font-face{font-family:"Zen Kaku Gothic New";src:url(gothic-700.woff2) format("woff2");font-weight:700 900;font-display:swap}

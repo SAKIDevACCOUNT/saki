@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAKI 予告編</title>
+<meta name="robots" content="noindex">
+<link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/mincho-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/gothic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* VOICE 映画の予告編。静かに始まり、時間が走り、最後に名前が出る
+   IDEA スマホそのものが時計の「:」になり、1 日が目の前を走り抜ける
+   PICTURE 中央のスマホ。左右に巨大な時と分
+   COLOUR 黒 #050609、生成り #f5f4f0、金 #e6ca8f、背景の光は状況ごとの色(SAKI の既存の見た目)
+   TYPE Jost(時刻) + Shippori Mincho(字幕) + Zen Kaku Gothic New
+   LAYOUT 横長=時|スマホ|分、下に字幕。縦長=時刻、スマホ、字幕の順 */
+:root{color-scheme:dark;--text:#f5f4f0;--muted:#e0e0e5;--gold:#e6ca8f;--line:rgba(255,255,255,.14);--num:"Jost","Helvetica Neue",Arial,sans-serif;--min:"Shippori Mincho","Yu Mincho",serif;--got:"Zen Kaku Gothic New","Yu Gothic","Meiryo",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:#050609;color:var(--text);font:16px/1.6 var(--got);overflow:hidden}
+button,a{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#film{position:fixed;inset:0;overflow:hidden;background:#050609}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+#glow{position:absolute;left:50%;top:46%;width:130vmax;height:130vmax;transform:translate(-50%,-50%);background:radial-gradient(circle,var(--g,#c98f4e),transparent 52%);opacity:0}
+.big{position:absolute;top:46%;font:200 min(27vw,52vh)/1 var(--num);font-variant-numeric:tabular-nums;letter-spacing:-.03em;color:var(--text);transform:translateY(-50%);white-space:nowrap}
+#hh{right:calc(50% + var(--pw)/2 + 3vw)}
+#mm{left:calc(50% + var(--pw)/2 + 3vw)}
+#colon{display:none}
+#phone{position:absolute;left:50%;top:46%;width:300px;height:620px;margin:-310px 0 0 -150px;border-radius:46px;padding:9px;background:linear-gradient(145deg,#3b3d45,#101218 30%,#0b0c10 70%,#33353c);box-shadow:0 0 0 1px rgba(255,255,255,.1),0 40px 90px rgba(0,0,0,.7)}
+#halo{position:absolute;left:50%;top:46%;width:320px;height:320px;margin:-160px;border-radius:50%;border:2px solid var(--gold);opacity:0}
+#scr{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:#06070a}
+#scr .lit{position:absolute;width:420px;height:420px;left:-150px;top:-200px;border-radius:50%;background:radial-gradient(circle,var(--g,#c98f4e),transparent 68%);opacity:.65}
+.sb{position:absolute;top:15px;left:26px;right:26px;display:flex;justify-content:space-between;font:500 13px/1 var(--num)}
+.sb i{width:22px;height:10px;border:1px solid var(--text);border-radius:3px;box-shadow:inset 15px 0 var(--text)}
+.v{position:absolute;inset:44px 16px 16px;display:flex;flex-direction:column;gap:12px;opacity:0}
+.chip{align-self:flex-start;border:1px solid var(--line);background:rgba(255,255,255,.07);border-radius:99px;padding:3px 13px;font-size:12.5px;letter-spacing:.08em}
+.chip::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-right:8px;vertical-align:2px}
+.h{font:500 22px/1.4 var(--min)}
+.c{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:18px;padding:12px 14px;font-size:13px;line-height:1.6}
+.c.hot{border-color:rgba(230,202,143,.55)}
+.c em{display:block;font-style:normal;color:var(--gold);font-size:12px}
+.n{font:200 60px/1.1 var(--num);font-variant-numeric:tabular-nums}
+.n small{font:400 16px var(--got);margin-left:5px}
+.r{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid var(--line)}
+.r:first-of-type{border-top:0}
+.r b{color:var(--gold);font:400 14px/1.6 var(--num);flex:none}
+.btn{display:inline-block;margin-top:9px;padding:6px 16px;border-radius:99px;border:1px solid var(--gold);color:var(--gold);font-size:13px}
+.dock{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;font-size:11px;color:var(--muted)}
+.dock i{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 4px;border-radius:15px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--gold);font:500 18px var(--min)}
+.bn{position:absolute;left:10px;right:10px;top:42px;background:#171a22;border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:12px 15px;font-size:14px;line-height:1.65;opacity:0;box-shadow:0 14px 34px rgba(0,0,0,.6)}
+.bn small{display:block;font-size:12px;color:var(--muted)}
+.bn b{display:block;font:600 18px/1.5 var(--min);color:var(--gold)}
+mark{background:none;color:inherit;border-radius:4px;padding:0 1px}
+#tap{position:absolute;width:56px;height:56px;margin:-28px;border-radius:50%;background:rgba(255,255,255,.45);opacity:0}
+.fl{position:relative;height:270px;margin-top:10px}
+.fl svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fl div{position:absolute;left:20px;right:34px;height:54px;font-size:13px;line-height:1.4}
+.fl div b{display:block;color:var(--gold);font:400 14px/1.3 var(--num)}
+.fly{position:absolute;left:50%;top:46%;font:600 clamp(26px,3.6vw,58px)/1.2 var(--min);color:var(--gold);white-space:nowrap;opacity:0;text-shadow:0 0 34px rgba(230,202,143,.75)}
+#cap{position:absolute;left:16px;right:16px;bottom:max(58px,8vh);text-align:center;font:600 clamp(23px,3.5vw,48px)/1.35 var(--min);letter-spacing:.04em;text-wrap:balance;text-shadow:0 2px 20px #000,0 0 6px #000;opacity:0}
+#flash{position:absolute;inset:0;background:#fff3d6;opacity:0;pointer-events:none}
+#fire{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 16px 70px;visibility:hidden}
+#logo{font:300 clamp(84px,19vw,270px)/1 var(--num);letter-spacing:.14em;margin-right:-.14em;color:transparent;background:linear-gradient(105deg,#e6ca8f 42%,#fffdf4 50%,#e6ca8f 58%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 34px rgba(230,202,143,.6))}
+#tag{font:600 clamp(25px,4.2vw,58px)/1.45 var(--min);margin:22px 0 10px}
+#tag span{display:inline-block}
+#sub{font-size:clamp(15px,1.4vw,19px);color:var(--muted);margin:0 0 30px}
+#sub span{display:inline-block}
+.go{display:inline-flex;align-items:center;min-height:50px;padding:0 32px;border-radius:99px;background:var(--gold);color:#14110a;font-weight:700;text-decoration:none}
+.go:hover{background:#f5dfae}
+#bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(0)}
+#ctl{position:absolute;right:12px;bottom:10px;display:flex;gap:4px}
+#ctl button{min-height:44px;padding:0 14px;background:rgba(5,6,9,.55);border:0;border-radius:99px;font-size:14px;cursor:pointer}
+#down{position:absolute;left:12px;bottom:10px;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-size:14px;text-decoration:none;border-radius:99px;background:rgba(5,6,9,.55)}
+#down:hover,#ctl button:hover{color:var(--gold)}
+@media(max-width:480px){#ctl{right:6px;gap:0}#ctl button,#down{padding:0 9px;font-size:13.5px}#down{left:6px}}
+@media(max-aspect-ratio:1/1){
+ #hh,#mm,#colon{top:9.5vh;font-size:min(25vw,15vh);display:block}
+ #hh{right:calc(50% + 4vw)}#mm{left:calc(50% + 4vw)}
+ #colon{left:50%;transform:translate(-50%,-54%)}
+ #phone,#halo,.fly,#glow{top:51vh}
+ #cap{bottom:64px}
+}
+</style>
+</head>
+<body>
+<main id="film">
+  <div id="glow"></div><canvas id="sky" aria-hidden="true"></canvas>
+  <div aria-hidden="true">
+    <div class="big" id="hh">07</div><div class="big" id="colon">:</div><div class="big" id="mm">40</div>
+    <div id="halo"></div>
+    <div id="phone"><div id="scr"><div class="lit"></div>
+      <div class="sb"><span id="clk">07:40</span><i></i></div>
+      <div class="v" id="v0"><span class="chip">朝の準備</span><div class="h">おはようございます</div>
+        <div class="c"><em>最初の予定</em><div class="n">10:00</div>チームの定例 ・ 本社 3F 会議室</div>
+        <div class="c"><em>今日の予定</em><div class="r"><b>10:00</b>チームの定例</div><div class="r"><b>15:30</b>部の月例会</div></div><div class="dock"></div></div>
+      <div class="v" id="v1"><span class="chip">届いた連絡から</span>
+        <div class="c hot"><em>連絡から予定を見つけました</em><div class="n">15:00</div><div class="h" style="font-size:19px">打ち合わせ</div>場所：丸の内の東和ビル<br>持ち物：見積書の資料<br>出発の目安 14:30<br><span class="btn" id="add">カレンダーに入れる</span></div><div class="dock"></div></div>
+      <div class="v" id="v2"><span class="chip">移動中</span><div class="h">移動中</div>
+        <div class="c"><em>次の予定</em><div class="n">10:00</div>あと 1 時間 28 分<br>チームの定例 ・ 本社 3F 会議室</div><div class="c">乗ってから 12 分</div><div class="dock"></div></div>
+      <div class="v" id="v3"><span class="chip">会議中</span><div style="text-align:center;font-size:14px">終わりまで あと<div class="n" style="font-size:88px">40<small>分</small></div></div>
+        <div class="c hot"><em>通知を 6 件預かり中</em>終わったらまとめて知らせます</div><div class="dock"></div></div>
+      <div class="v" id="v4"><span class="chip">会議おわり</span><div class="h">チームの定例、<br>おつかれさまでした</div>
+        <div class="c hot"><em>決まった予定</em><div class="r"><span>次回のチームの定例</span><b>10:00</b></div></div>
+        <div class="c"><em>やること</em><div class="r"><span>見積書</span><span>田中さん</span></div><div class="r"><span>議事録をチームに共有</span><span>自分</span></div></div><div class="dock"></div></div>
+      <div class="v" id="v5"><span class="chip">すき間時間</span><div class="c"><em>次の予定まで</em><div class="n" style="font-size:80px">70<small>分</small></div></div>
+        <div class="c hot"><em>今のうちに片づけられること</em><div class="r"><span>見積書の資料を用意</span><span>15:00まで</span></div><div class="r"><span>議事録を共有</span><span>今日まで</span></div></div><div class="dock"></div></div>
+      <div class="v" id="v6"><span class="chip">仕事おわり</span><div class="h">おつかれさまでした</div>
+        <div class="c hot"><em>今日の流れ</em><div class="fl" id="fl"></div></div><div class="dock"></div></div>
+      <div class="bn" id="b0"><small>山本さん ・ チャット ・ 今</small>今日<mark>15時</mark>に<mark>丸の内の東和ビル</mark>で打ち合わせをお願いします。<mark>見積書の資料</mark>もお持ちください。</div>
+      <div class="bn" id="b1"><small>SAKI ・ 予定の知らせ ・ 今</small><b>そろそろ出発の時間です</b>15:00 東和ビルで打ち合わせ</div>
+      <div id="tap"></div>
+    </div></div>
+    <div class="fly">15時</div><div class="fly">丸の内の東和ビル</div><div class="fly">見積書の資料</div>
+  </div>
+  <div id="cap" aria-hidden="true"></div>
+  <canvas id="fire" aria-hidden="true"></canvas>
+  <div id="flash"></div>
+  <div id="end"><div id="logo">SAKI</div><h1 id="tag"><span>あなたより先に、</span><span>スマホが動き出す。</span></h1>
+    <p id="sub"><span>届いた連絡から、次の行動まで。</span><span>社用スマホのホームアプリ。</span></p>
+    <a class="go" href="index.html#try" target="_top" data-go="try">次は、あなたの番。体験デモへ</a></div>
+  <div id="bar"></div>
+  <a id="down" href="index.html#about" target="_top" data-go="about">続きへ ↓</a>
+  <div id="ctl"><button id="pause" type="button">止める</button><button id="skip" type="button">飛ばす</button></div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i), qa=s=>[...document.querySelectorAll(s)];
+const END=29, LAST=24.1;
+const cl=x=>Math.max(0,Math.min(1,x)), ease=x=>1-(1-x)**3, io=x=>x*x*(3-2*x);
+const P=(t,a,b)=>cl((t-a)/(b-a));
+const win=(t,a,b,f=.35)=>Math.min(P(t,a,a+f),1-P(t,b-f,b));   // a〜b の間だけ見える
+// 1 日：[始まる秒, 時刻(分), 画面, 背景の光, 下段の 4 つ]
+const D=[[0,460,'v0','#c98f4e','天乗メカ|天気,乗換案内,メール,カレンダー'],[7.2,460,'v1','#e0a758','カ地乗話|カレンダー,マップ,乗換案内,電話'],[10.6,512,'v2','#3f74cf','乗ニチ音|乗換案内,ニュース,チャット,音楽'],
+ [12.2,620,'v3','#7657d8','メ会フ録|メモ,ビデオ会議,ファイル,録音'],[13.8,664,'v4','#d8a04c','メチカや|メール,チャット,カレンダー,やること'],[15.4,830,'v5','#2fa08e','経メチや|経費精算,メール,チャット,やること'],
+ [17,870,'v5','#e0a758',''],[19.8,1090,'v6','#d0603a','勤乗地音|勤怠,乗換案内,マップ,音楽']];
+for(const d of D){ if(!d[4]) continue; const [a,b]=d[4].split('|'); $(d[2]).querySelector('.dock').innerHTML=b.split(',').map((n,i)=>`<div><i>${a[i]}</i>${n}</div>`).join(''); }
+const CAP=[[1.9,3.7,'連絡が、1 通。'],[3.8,7,'あなたが読むより、先に。'],[7.5,9,'もう、予定カードができている。'],[9.1,10.5,'押すのは、1 回だけ。'],[10.8,12.1,'移動中も。'],[12.4,13.7,'会議中も。'],[14,15.3,'会議が終わっても。'],[15.6,16.9,'空いた時間も。'],[17.3,19.6,'時計を見るより、先に。'],[20.2,23.2,'今日が、つながる。']];
+// 今日の流れ(アプリの並びと同じ)。線でつながる組：07:41→14:30、11:02→11:05
+const F=[['07:41','連絡から予定を見つけた'],['11:02','会議をまとめた'],['11:05','やることに足した'],['13:52','写真から予定を見つけた'],['14:30','出発を知らせた']];
+$('fl').innerHTML='<svg><line x1="6" y1="10" x2="6" y2="226" stroke="rgba(255,255,255,.25)"/><line id="run" x1="6" y1="10" x2="6" y2="10" stroke="#e6ca8f" stroke-width="2"/>'+
+ F.map((f,i)=>`<circle class="dt" cx="6" cy="${10+i*54}" r="4" fill="#e6ca8f"/>`).join('')+
+ '<path class="br" pathLength="1" d="M200 10H216V226H200"/><path class="br" pathLength="1" d="M194 64H206V118H194"/><circle id="dot" cx="6" cy="10" r="7" fill="#fff6df"/></svg>'+
+ F.map((f,i)=>`<div style="top:${i*54}px"><b>${f[0]}</b>${f[1]}</div>`).join('');
+qa('.br').forEach(b=>{b.style.cssText='fill:none;stroke:#e6ca8f;stroke-width:2.5;stroke-dasharray:1'});
+const marks=qa('mark'), flys=qa('.fly'), rows=qa('#fl div'), views=qa('.v');
+let W=0,H=0,S=1,warp=0;
+const cv=$('sky'), cx=cv.getContext('2d');
+const stars=Array.from({length:150},()=>({a:Math.random()*6.283,d:Math.random(),s:.4+Math.random()}));
+function size(){ W=innerWidth; H=innerHeight; const tall=W<=H; S=tall?Math.min(H*.63/620,W*.74/300):Math.min(H*.74/620,W*.3/300);
+  cv.width=fc.width=W; cv.height=fc.height=H; $('film').style.setProperty('--pw',300*S+'px'); draw(now); }
+function sky(dt){ cx.clearRect(0,0,W,H); const R=Math.hypot(W,H)/2, oy=W<=H?.51:.46; cx.strokeStyle='#f0d9a6'; cx.lineCap='round';
+  for(const s of stars){ s.d+=dt*s.s*(.02+warp*1.5)*(.3+s.d); if(s.d>1){s.d=.04;s.a=Math.random()*6.283;}
+    const r=s.d*R, l=2+warp*s.s*s.d*190, c=Math.cos(s.a), n=Math.sin(s.a);
+    cx.globalAlpha=Math.min(1,s.d*1.6)*(.22+warp*.6); cx.lineWidth=s.s*(1+warp); cx.beginPath(); cx.moveTo(W/2+c*r,H*oy+n*r); cx.lineTo(W/2+c*(r+l),H*oy+n*(r+l)); cx.stroke(); } }
+// 最後の光：静かに一点へ集まる → 間 → 細い金の線になって伸びる → 線の上に SAKI が昇り、金の粉が舞う
+const fc=$('fire'), fx=fc.getContext('2d'), GOLD=['#fff3d6','#f0d9a6','#e6ca8f','#d9b56c'];
+const rnd=(a,b)=>a+Math.random()*(b-a), pick=()=>GOLD[Math.random()*4|0];
+const IN=Array.from({length:110},()=>({a:rnd(0,6.283),d:rnd(.2,.85),s:rnd(0,.4),c:pick()}));
+const DUST=Array.from({length:190},()=>({x:rnd(-1,1)*Math.sqrt(Math.random()),at:rnd(.7,2.6),life:rnd(1.6,2.9),up:rnd(.05,.3),sw:rnd(-.02,.02),r:rnd(.5,1.7),k:rnd(3,8),c:pick()}));
+function fire(t){ fx.globalCompositeOperation='source-over'; fx.globalAlpha=1; fx.clearRect(0,0,W,H); const q=t-LAST, R=Math.hypot(W,H)/2; if(q<-1) return;
+  fx.globalCompositeOperation='lighter'; fx.lineCap='round'; const X=W/2, Y0=H*(W<=H?.51:.46), lg=$('logo'), Y1=lg.offsetTop+lg.offsetHeight*1.02, Y=Y0+(Y1-Y0)*io(P(q,.05,.6));
+  const orb=(rx,ry,a,c)=>{ if(a<=0||rx<=0) return; fx.save(); fx.translate(X,Y); fx.scale(1,ry/rx); const g=fx.createRadialGradient(0,0,0,0,0,rx); g.addColorStop(0,c); g.addColorStop(1,'rgba(0,0,0,0)'); fx.globalAlpha=Math.min(1,a); fx.fillStyle=g; fx.fillRect(-rx,-rx,2*rx,2*rx); fx.restore(); };
+  if(q<0) for(const s of IN){ const z=P(q,-1+s.s,-.04); if(z<=0||z>=1) continue; const u=s.d*R*(1-z*z), l=4+z*s.d*40, c=Math.cos(s.a), n=Math.sin(s.a); fx.globalAlpha=Math.sin(Math.PI*z)*.65; fx.strokeStyle=s.c; fx.lineWidth=1; fx.beginPath(); fx.moveTo(X+c*u,Y+n*u); fx.lineTo(X+c*(u+l),Y+n*(u+l)); fx.stroke(); }
+  const pt=P(q,-.6,-.05)*(1-P(q,.7,1.3)); orb(46,46,pt*.6,'#e6ca8f'); orb(9,9,pt,'#fffaf0');
+  const g=ease(P(q,.6,2)), L=Math.min(W*.46,lg.offsetWidth*.95)*g, f=1-io(P(q,2.6,4.6))*.65;
+  if(g>0){ orb(L*1.05,H*.2,.2*f,'#c9953f');
+    for(const [w,a] of [[5,.16],[1.4,1]]){ const b=fx.createLinearGradient(X-L,0,X+L,0); b.addColorStop(0,'rgba(230,202,143,0)'); b.addColorStop(.5,'#fff3d6'); b.addColorStop(1,'rgba(230,202,143,0)'); fx.globalAlpha=a*f; fx.fillStyle=b; fx.fillRect(X-L,Y-w/2,2*L,w); }
+    for(const s of DUST){ const u=(q-s.at)/s.life; if(u<=0||u>=1) continue; fx.globalAlpha=Math.sin(Math.PI*u)*(.45+.35*Math.sin(q*s.k+s.x*20)); fx.fillStyle=s.c; fx.beginPath(); fx.arc(X+s.x*L+s.sw*W*u,Y-s.up*H*ease(u),s.r,0,6.283); fx.fill(); } }
+  fx.globalAlpha=1; }
+function draw(t){ fire(t);
+  let k=0; D.forEach((d,i)=>{if(t>=d[0])k=i}); const d=D[k], pv=D[Math.max(0,k-1)], j=k?P(t,d[0]-0,d[0]+.75):1;
+  const jump=k>1?Math.sin(Math.PI*j):0, out=P(t,LAST-.2,LAST-.05), sk=P(t,LAST-.85,LAST-.08)**3, on=P(t,1.5,1.7);
+  warp=Math.max(jump,0);
+  const m=Math.round(pv[1]+(d[1]-pv[1])*io(j)), hh=String(Math.floor(m/60)).padStart(2,'0'), mm=String(m%60).padStart(2,'0');
+  $('hh').textContent=hh; $('mm').textContent=mm; $('clk').textContent=hh+':'+mm;
+  const co=P(t,.2,1.2)*(1-out), dim=1-.72*win(t,4.2,7.3);
+  for(const i of ['hh','mm','colon']){ $(i).style.opacity=co*dim; $(i).style.filter=jump>.05&&j<1?`blur(${jump*5}px)`:'none'; }
+  const tl=W<=H, sx=sk*W*(tl?.17:.3), sy=tl?sk*H*.415:0; $('hh').style.transform=`translate(${sx}px,${sy}px) translateY(-50%) scale(${1-sk})`; $('mm').style.transform=`translate(${-sx}px,${sy}px) translateY(-50%) scale(${1-sk})`; $('colon').style.opacity=co*dim*(1-P(sk,0,.12));
+  $('film').style.setProperty('--g',d[3]); $('glow').style.opacity=(on*.3+jump*.3)*(1-out);
+  // スマホ：暗い中の輪郭 → 震えて点く → 場面が変わるたびに短く震える(正面のまま傾けない)
+  const bz=(a,n,w)=>{ const u=t-a; if(u<=0||u>=n+.08) return 0; const e=Math.min(1,u/.03,(n+.08-u)/.08); return Math.sin(u*150)*e*w; };   // a 秒から n 秒間、幅 w で震える
+  const b=(bz(1.5,.2,4)+bz(1.86,.24,4)+bz(17.5,.2,4)+bz(17.86,.24,4)+[10.6,12.2,13.8,15.4,19.8].reduce((s,a)=>s+bz(a,.26,3.2),0))*S;   // 連絡・出発の知らせは「ブブッ」と 2 回
+  $('phone').style.transform=`translateX(${b}px) scale(${S*(1+.03*jump+.05*win(t,7.2,9,.5))*(1-.97*sk)}) rotate(${b*.1}deg)`;
+  $('phone').style.opacity=P(t,.5,1.4)*(1-out); $('scr').style.filter=`brightness(${.04+.96*on})`;
+  views.forEach(v=>{ const cur=v.id===d[2], was=v.id===pv[2]; const o=cur?(was?1:P(t,d[0]+.2,d[0]+.55)):(was?1-P(t,d[0],d[0]+.25):0); v.style.opacity=o*(1-.85*win(t,4.2,7.25)*(v.id==='v0')); v.style.transform=`translateY(${cur?(1-o)*26:0}px)`; });
+  // 連絡 → 言葉が光って飛び出す → 集まって予定カードになる
+  const ban=(e,a,z)=>{const o=win(t,a,z,.3); e.style.opacity=o; e.style.transform=`translateY(${(1-ease(o))*-46}px)`;}; ban($('b0'),1.6,7.2); ban($('b1'),17.5,19.8);
+  const tall=W<=H, to=tall?[[-.2,-.01],[0,.075],[.12,.16]]:[[-.33,-.22],[.31,-.04],[-.31,.17]];
+  marks.forEach((e,i)=>{const o=P(t,3.9+i*.45,4.1+i*.45); e.style.color=o?`rgb(${245-15*o},${244-42*o},${240-97*o})`:''; e.style.boxShadow=`inset 0 -2px rgba(230,202,143,${o})`;});
+  flys.forEach((e,i)=>{ const a=4.2+i*.45, q=ease(P(t,a,a+.7)), z=P(t,6.5,7.2)**2, f=q*(1-z); e.style.opacity=P(t,a,a+.2)*(1-P(t,7.05,7.2)); e.style.transform=`translate(-50%,-50%) translate(${to[i][0]*W*f}px,${to[i][1]*H*f}px) scale(${.35+.65*f})`; });
+  const hp=P(t,7.15,8.1); $('halo').style.opacity=hp>0&&hp<1?1-hp:0; $('halo').style.transform=`scale(${.3+ease(hp)*4.5})`;
+  const tp=P(t,9.4,9.95), bt=$('add'); $('tap').style.opacity=Math.sin(Math.PI*tp); $('tap').style.transform=`scale(${1.4-.6*Math.sin(Math.PI*tp)})`;
+  if(tp>0&&tp<1){ let x=bt.offsetWidth/2,y=bt.offsetHeight/2; for(let e=bt;e&&e!==$('scr');e=e.offsetParent){x+=e.offsetLeft;y+=e.offsetTop;} $('tap').style.left=x+'px'; $('tap').style.top=y+'px'; }
+  const ad=t>9.7; bt.textContent=ad?'✓ カレンダーに入れました':'カレンダーに入れる'; bt.style.background=ad?'#e6ca8f':''; bt.style.color=ad?'#14110a':'';
+  // 今日の流れ：光の点が下り、つながった出来事を括弧で結ぶ
+  const fp=io(P(t,20.4,21.9)), y=10+216*fp; $('dot').setAttribute('cy',y); $('dot').style.opacity=1-P(t,22,22.4); $('run').setAttribute('y2',y);
+  rows.forEach((e,i)=>{e.style.opacity=.25+.75*cl((y-i*54)/10)}); qa('.dt').forEach((e,i)=>{e.style.opacity=y>=9+i*54?1:.3});
+  qa('.br').forEach((e,i)=>{e.style.strokeDashoffset=1-io(P(t,21.8+i*.25,22.6+i*.25)); e.style.opacity=t>21.8+i*.25?1:0;});
+  const c=CAP.find(c=>t>=c[0]&&t<c[1]); if(c){ if($('cap').textContent!==c[2]) $('cap').textContent=c[2]; const o=win(t,c[0],c[1],.2); $('cap').style.opacity=o; $('cap').style.transform=`translateY(${(1-o)*10}px)`; } else $('cap').style.opacity=0;
+  $('flash').style.opacity=.16*Math.sin(Math.PI*P(t,7.1,7.6));
+  // 題名
+  const e=$('end'); e.style.visibility=t>=LAST?'visible':'hidden'; const lp=io(P(t,LAST+1.1,LAST+2.5)); const mk=lp<1?`linear-gradient(to top,#000 ${lp*160-60}%,transparent ${lp*160}%)`:'none'; $('logo').style.webkitMaskImage=mk; $('logo').style.maskImage=mk; $('logo').style.filter=`drop-shadow(0 0 34px rgba(230,202,143,${.5*P(t,LAST+2.5,LAST+3.6)}))`; $('logo').style.backgroundPosition=`${100-100*io(P(t,LAST+2.4,LAST+4))}% 0`;
+  $('logo').style.opacity=lp; $('logo').style.transform=`translateY(${(1-lp)*18}%)`;
+  qa('#tag span').forEach((s,i)=>{const o=ease(P(t,LAST+2.3+i*.6,LAST+3.2+i*.6)); s.style.opacity=o; s.style.transform=`translateY(${(1-o)*18}px)`;});
+  $('sub').style.opacity=document.querySelector('.go').style.opacity=P(t,LAST+3.9,LAST+4.7);
+  $('bar').style.transform=`scaleX(${t/END})`; $('bar').style.opacity=t>=END?0:1;
+  $('skip').textContent=t>=END?'もう一度見る':'飛ばす'; $('pause').hidden=t>=END;
+}
+let now=0, play=true, prev=0, seen=true;
+// 公開ページの中：画面から外れている間は止め、ボタンは親ページの中を動かす
+if('IntersectionObserver' in window) new IntersectionObserver(es=>see(es[es.length-1].intersectionRatio>=.3),{threshold:[0,.3,.6]}).observe($('film'));
+function see(v){ seen=v; }
+addEventListener('message',e=>{ if(e.source===parent&&e.data&&typeof e.data.seen==='boolean') see(e.data.seen); });   // 画面外では描画が止まるので、親からも知らせる
+qa('[data-go]').forEach(a=>a.addEventListener('click',e=>{ if(parent!==window){ e.preventDefault(); parent.postMessage({saki:a.dataset.go},'*'); } }));
+function frame(ts){ const dt=Math.min(.05,(ts-prev)/1000||0), run=seen&&play; prev=ts;
+  if(run&&now<END){ now=Math.min(END,now+dt); draw(now); }
+  if(run) sky(dt); requestAnimationFrame(frame); }
+function setPlay(v){ play=v; $('pause').textContent=v?'止める':'再開'; }
+$('pause').addEventListener('click',()=>setPlay(!play));
+$('skip').addEventListener('click',()=>{ now=now>=END?0:END; setPlay(true); draw(now); });
+addEventListener('keydown',e=>{ if(e.code==='Space'&&e.target===document.body){ e.preventDefault(); setPlay(!play); } });
+addEventListener('resize',size);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches) now=END;   // 動きを減らす設定なら題名から
+const at=location.hash.match(/^#s(\d+)$/); if(at){ now=at[1]/10; play=false; $('pause').textContent='再開'; }   // 確認用：#s72 = 7.2 秒で止める
+size(); sky(0); requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
